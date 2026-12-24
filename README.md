@@ -1,10 +1,10 @@
 # Twiggy Genie
 
-Twiggy Genie is a food-ordering project for the India AI Open. This first public milestone contains its Python catalogue and menu filters, seeded with the organizers' 120 restaurants and 3,000 dishes across six cities.
+Twiggy Genie is a food-ordering project for the India AI Open. The public milestones cover the catalogue, menu filters and SQLite account storage. The catalogue contains the organizers' 120 restaurants and 3,000 dishes across six cities.
 
 ## Try the catalogue
 
-Use Python 3.12 and install the dependency in a virtual environment.
+Use Python 3.12 and install the dependencies in a virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -22,3 +22,15 @@ for dish in result.dishes[:5]:
 ```
 
 The filter also accepts spice bounds and a maximum delivery ETA. ETA combines preparation time with travel at an assumed 24 km/h. Provide latitude and longitude in the profile to estimate from a delivery address, or omit them to use the city centre.
+
+## Accounts and sessions
+
+`storage.py` persists profiles and issues expiring bearer sessions. A guest can register an email and password while keeping the same profile. Registration revokes the previous guest token. Passwords use salted scrypt hashes, and the database stores a digest of each bearer token.
+
+Call `storage.init()` before using the account functions. The default database is `var/twiggy.sqlite3`. Set `TWIGGY_DB` to use another location. Run the storage tests from the repository root:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+The tests use a fresh temporary database for each case.
