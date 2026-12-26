@@ -1,6 +1,27 @@
 # Twiggy Genie
 
-Twiggy Genie is a food-ordering project for the India AI Open. The public milestones cover the catalogue, menu filters and SQLite account storage. The catalogue contains the organizers' 120 restaurants and 3,000 dishes across six cities.
+Twiggy Genie is a food-ordering project for the India AI Open. This release exposes the commerce API and eight authenticated MCP tools over Streamable HTTP. The catalogue contains the organizers' 120 restaurants and 3,000 dishes across six cities.
+
+## Run the API and connect an assistant
+
+With Python 3.12 in a virtual environment:
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn server:app --host 127.0.0.1 --port 8765
+```
+
+Open a second PowerShell terminal and request a fresh test account:
+
+```powershell
+$base = 'http://127.0.0.1:8765'
+$profile = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+$token = (Invoke-RestMethod "$base/api/eval/token" -Method Post -ContentType application/json -Body $profile).token
+```
+
+In MCP Inspector select **Streamable HTTP**, enter `http://127.0.0.1:8765/mcp`, and set the Authorization header to `Bearer <token>`. List tools, call `get_menu` for R001, and add one D0001. Show the result of `preview_order` to the user. After consent, pass its confirmation ID to `place_order`. If the cart changes, obtain a new preview. Each token request creates an isolated user.
+
+The same bearer works with GET /api/restaurants, /api/restaurants/R001/menu, /api/cart and /api/orders. GET /health checks service startup. The app uses SQLite in var/ by default. Set TWIGGY_DB to choose its location.
 
 ## Try the catalogue
 
