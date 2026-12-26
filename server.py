@@ -2,21 +2,25 @@
 
 import asyncio
 import json
+import logging
 import re
 import time
 from collections import defaultdict, deque
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from functools import lru_cache
 from urllib.parse import urlsplit
+from weakref import WeakValueDictionary
 
 from pydantic import BaseModel, Field, ValidationError, validate_call
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import JSONResponse, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, StreamingResponse
 from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 import storage
-from catalog import CENTRES, Profile
+from agent import turn
+from catalog import CENTRES, ROOT, Profile
 from commerce import (
     add_to_cart,
     cancel_order,
@@ -32,7 +36,9 @@ from commerce import (
     view_cart,
 )
 
+locks = WeakValueDictionary()
 attempts = defaultdict(deque)
+logger = logging.getLogger("twiggy")
 
 
 def limit(request, maximum):
@@ -174,6 +180,79 @@ def stream(gen):
     )
 
 
+async def chat(req):
+    uid = current_user.get()
+    limit(req, 150)
+    data = await body(req)
+    message = data.get("message")
+    view_id = data.get("view_id")
+    confirmation_id = data.get("confirmation_id")
+    if view_id is not None and (
+        not isinstance(view_id, str)
+        or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", view_id)
+    ):
+        raise ValueError("Invalid chat view.")
+    if view_id is None and (
+        req.headers.get("sec-fetch-mode") or req.headers.get("origin")
+    ):
+        raise ValueError("Reload Genie to start a new chat view.")
+    if confirmation_id is not None and (
+        not view_id
+        or not isinstance(confirmation_id, str)
+        or len(confirmation_id) > 128
+    ):
+        raise ValueError("Invalid preview reference.")
+    if not isinstance(message, str) or not 0 < len(message.strip()) <= 1500:
+        raise ValueError("Write a message between 1 and 1,500 characters.")
+    lock = locks.setdefault(uid, asyncio.Lock())
+    if lock.locked():
+        return json_error("Finish the current turn first.", 409)
+
+    async def events():
+        q = asyncio.Queue()
+
+        async def emit(kind, payload):
+            await q.put(event(kind, payload))
+
+        async def run():
+            async with lock:
+                try:
+                    text = await turn(
+                        app,
+                        uid,
+                        req.scope["token"],
+                        message,
+                        emit,
+                        view_id,
+                        confirmation_id,
+                    )
+                    for chunk in re.findall(r"\S+\s*", text):
+                        await emit("delta", chunk)
+                        await asyncio.sleep(0.005)
+                except Exception:
+                    logger.exception("Chat turn failed")
+                    await emit(
+                        "error",
+                        "The ordering service could not finish this turn. Check your cart and retry.",
+                    )
+                finally:
+                    await emit("done", {})
+
+        task = asyncio.create_task(run())
+        try:
+            while True:
+                e = await q.get()
+                yield e
+                if e.startswith("event: done"):
+                    break
+        finally:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
+
+    return stream(events())
+
+
 async def order_events(req):
     oid = req.path_params["oid"]
     track_order(oid)
@@ -239,14 +318,7 @@ async def lifespan(app):
 
 
 async def home(req):
-    return JSONResponse(
-        {
-            "service": "Twiggy Genie",
-            "mcp": "/mcp",
-            "token_endpoint": "/api/eval/token",
-            "health": "/health",
-        }
-    )
+    return FileResponse(ROOT / "static" / "index.html")
 
 
 async def config(req):
@@ -267,6 +339,7 @@ routes = [
     ],
     Route("/api/profile", profile, methods=["GET", "PUT"]),
     Route("/api/auth/logout", logout, methods=["POST"]),
+    Route("/api/chat", chat, methods=["POST"]),
     Route("/api/restaurants", api),
     Route("/api/restaurants/{rid}/menu", api),
     Route("/api/cart", api, methods=["GET", "POST"]),
@@ -276,6 +349,7 @@ routes = [
     Route("/api/orders/{oid}", api),
     Route("/api/orders/{oid}/cancel", api, methods=["POST"]),
     Route("/api/orders/{oid}/events", order_events),
+    Mount("/static", app=StaticFiles(directory=ROOT / "static")),
     Mount("/", app=mcp.streamable_http_app()),
 ]
 app = Starlette(

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173e34" />
+    <meta
+      name="description"
+      content="Find a meal in your city with Twiggy Genie. Set a budget, review your cart and follow your order from the kitchen."
+    />
+    <title>Twiggy Genie · Your food assistant</title>
+    <link rel="icon" href="/static/icon.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="navwrap">
+        <a href="/" class="brand"
+          ><span class="brandmark" data-icon="bowl"></span>Twiggy<span
+            class="genie"
+            >Genie</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <button data-page="chat" class="selected">
+            <i data-icon="spark"></i>Genie chat</button
+          ><button data-page="kitchens">
+            <i data-icon="store"></i>Kitchens</button
+          ><button data-page="orders"><i data-icon="receipt"></i>Orders</button>
+        </nav>
+        <div class="account">
+          <button id="location" aria-label="Change delivery city">
+            <i data-icon="pin"></i><span id="city">Bengaluru</span
+            ><i data-icon="down"></i></button
+          ><button
+            id="account"
+            class="avatar"
+            aria-label="Account and preferences"
+          >
+            <i data-icon="user"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="dash"></span
+            ><span id="greeting">WELCOME TO YOUR TABLE</span>
+          </p>
+          <h1>What are you <em>craving?</em></h1>
+          <p>
+            Tell Genie what sounds good. We’ll find a meal that fits your taste,
+            time and budget.
+          </p>
+        </div>
+        <div
+          class="hero-image"
+          role="img"
+          aria-label="Saffron biryani with paneer, coriander and lime on a terracotta plate"
+        ></div>
+      </section>
+      <div class="workspace">
+        <div class="maincol">
+          <section id="chat" class="panel chatpanel">
+            <div class="panel-head">
+              <div class="iconbox green"><i data-icon="spark"></i></div>
+              <div>
+                <h2>Genie chat</h2>
+                <span class="status"><b></b>Food assistant</span>
+              </div>
+              <button
+                id="sound"
+                class="head-action iconbtn"
+                aria-label="Enable spoken replies"
+                title="Spoken replies"
+              >
+                <i data-icon="volume"></i>
+              </button>
+            </div>
+            <div
+              id="messages"
+              role="log"
+              aria-label="Conversation"
+              aria-live="polite"
+            ></div>
+            <div id="welcome">
+              <h3>Let’s find your next meal.</h3>
+              <p>Start with a craving, or try one of these.</p>
+              <div class="prompts">
+                <button
+                  data-prompt="Find something spicy under ₹300 that arrives in 30 minutes"
+                >
+                  <i data-icon="flame"></i><strong>Spicy under ₹300</strong
+                  ><span>Ready in 30 min</span>
+                </button>
+                <button data-prompt="Find a light vegetarian lunch">
+                  <i data-icon="leaf"></i><strong>A lighter lunch</strong
+                  ><span>Vegetarian picks</span>
+                </button>
+                <button data-prompt="Find me a dessert under ₹150">
+                  <i data-icon="cake"></i><strong>Something sweet</strong
+                  ><span>Desserts under ₹150</span>
+                </button>
+              </div>
+            </div>
+            <form id="composer">
+              <div class="inputrow">
+                <input
+                  id="message"
+                  maxlength="1500"
+                  aria-label="Message Genie"
+                  placeholder="Ask Genie for a meal…"
+                  autocomplete="off"
+                /><button
+                  id="mic"
+                  class="iconbtn"
+                  type="button"
+                  aria-label="Dictate a message"
+                >
+                  <i data-icon="mic"></i></button
+                ><button id="send" class="send" aria-label="Send message">
+                  <i data-icon="arrow"></i>
+                </button>
+              </div>
+              <small
+                ><i data-icon="shield"></i>You’ll review your cart before any
+                order is placed.</small
+              >
+            </form>
+          </section>
+          <section id="kitchens" class="panel subpage" hidden>
+            <div class="panel-head">
+              <div class="iconbox green"><i data-icon="store"></i></div>
+              <h2>Nearby kitchens</h2>
+            </div>
+            <form id="ksearch" class="filter">
+              <input
+                id="kquery"
+                aria-label="Search kitchens, cuisines or dishes"
+                placeholder="Search kitchens, cuisines or dishes"
+              /><button class="primary">Search</button>
+            </form>
+            <div id="klist" class="listing"></div>
+          </section>
+          <section id="orders" class="panel subpage" hidden>
+            <div class="panel-head">
+              <div class="iconbox green"><i data-icon="receipt"></i></div>
+              <h2>Your orders</h2>
+            </div>
+            <div id="olist" class="listing"></div>
+          </section>
+        </div>
+        <aside>
+          <section class="panel">
+            <div class="panel-head">
+              <i class="titleicon" data-icon="bag"></i>
+              <h2>Your cart</h2>
+              <span id="count" class="count">0 items</span>
+            </div>
+            <div id="cart"></div>
+          </section>
+          <section class="prefs">
+            <div>
+              <span class="smallcaps">FOOD PREFERENCES</span
+              ><button id="editprefs" class="textbtn">
+                Edit <i data-icon="edit"></i>
+              </button>
+            </div>
+            <div id="tags"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <span class="brand small">Twiggy<span class="genie">Genie</span></span
+      ><button class="textbtn" id="connect">Connect an assistant ↗</button>
+    </footer>
+    <dialog id="modal">
+      <div class="dialoghead">
+        <h2 id="mtitle"></h2>
+        <button id="close" class="iconbtn" aria-label="Close dialog">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="mbody"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+  </body>
+</html>

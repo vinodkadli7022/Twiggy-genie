@@ -1,0 +1,383 @@
+{
+  "summary": {
+    "cases": 40,
+    "passed": 35,
+    "constraint_violations": 0,
+    "avg_tool_calls_including_consent": 3.3,
+    "mean_first_reply_ms": 295,
+    "model_cost_usd": 0,
+    "mode": "local"
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "first_reply_ms": 867,
+      "reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85. Total ₹272 · 18 min to Bengaluru. Shall I place this order?"
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "first_reply_ms": 407,
+      "reply": "1 × Sprouts Chaat (Special) from Tadka Co 86. Total ₹483 · 28 min to Mumbai. Shall I place this order?"
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 349,
+      "reply": "I couldn’t find prawn curry within your filters in Chennai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 127,
+      "reply": "What dish or cuisine are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failures": [
+        "high-value prompt missing"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 278,
+      "reply": "I couldn’t find paneer biryani in Pune within your ₹400 limit for 10 portions. Would you like to try another dish?"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 2,
+      "first_reply_ms": 154,
+      "reply": "I couldn’t find spice house 7 in Bengaluru within your ₹500 limit for 1 portion. Would you like to try another dish?"
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 325,
+      "reply": "1 × Dabeli (Large) from Urban Junction 109. Total ₹92 · 19 min to Bengaluru. Shall I place this order?"
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "first_reply_ms": 307,
+      "reply": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68. Total ₹462 · 37 min to Mumbai. Shall I place this order?"
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 372,
+      "reply": "1 × Rasmalai (Large) from Tiffin Darbar 63. Total ₹187 · 29 min to Delhi. Shall I place this order?"
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 272,
+      "reply": "I couldn’t find Chinese within your filters in Hyderabad. Would you like one of these alternatives?"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 566,
+      "reply": "Which dish would you like to change?"
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 232,
+      "reply": "I couldn’t find egg fried rice within your filters in Chennai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 290,
+      "reply": "1 × Fruit Custard from Desi Cafe 55. Total ₹100 · 38 min to Bengaluru. Shall I place this order?"
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 319,
+      "reply": "1 × Dabeli from Spice Point 50. Total ₹204 · 28 min to Mumbai. Shall I place this order?"
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "failures": [
+        "requested preview unavailable"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 250,
+      "reply": "I couldn’t find chicken biryani within your filters in Delhi. Would you like one of these alternatives?"
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 305,
+      "reply": "1 × Millet Khichdi from Spice House 94. Total ₹322 · 38 min to Hyderabad. Shall I place this order?"
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 339,
+      "reply": "I couldn’t find Chinese within your filters in Pune. Would you like one of these alternatives?"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 95,
+      "reply": "Which dish would you like to change?"
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 204,
+      "reply": "I couldn’t find egg fried rice within your filters in Bengaluru. Would you like one of these alternatives?"
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "failures": [
+        "requested dessert unavailable"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 220,
+      "reply": "I couldn’t find Desserts within your filters in Mumbai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 292,
+      "reply": "1 × Pani Puri from Dragon Kitchen 69. Total ₹143 · 19 min to Delhi. Shall I place this order?"
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "first_reply_ms": 257,
+      "reply": "2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100. Total ₹456 · 26 min to Hyderabad. Shall I place this order?"
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 322,
+      "reply": "1 × Idli Sambar (Regular) from Tadka Junction 29. Total ₹286 · 22 min to Pune. Shall I place this order?"
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 212,
+      "reply": "I couldn’t find Chinese within your filters in Chennai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 101,
+      "reply": "Which dish would you like to change?"
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 216,
+      "reply": "I couldn’t find egg fried rice within your filters in Mumbai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 275,
+      "reply": "1 × Gulab Jamun (Combo) from Sweet Co 111. Total ₹100 · 45 min to Delhi. Shall I place this order?"
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 300,
+      "reply": "1 × Veg Dum Biryani (Combo) from Masala Point 100. Total ₹286 · 23 min to Hyderabad. Shall I place this order?"
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "failures": [
+        "requested preview unavailable"
+      ],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 290,
+      "reply": "I couldn’t find chicken biryani within your filters in Pune. Would you like one of these alternatives?"
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 965,
+      "reply": "1 × Medu Vada (Special) from Tiffin Junction 90. Total ₹341 · 21 min to Chennai. Shall I place this order?"
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 236,
+      "reply": "I couldn’t find Chinese within your filters in Bengaluru. Would you like one of these alternatives?"
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 106,
+      "reply": "Which dish would you like to change?"
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 242,
+      "reply": "I couldn’t find egg fried rice within your filters in Delhi. Would you like one of these alternatives?"
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "failures": [
+        "requested food unavailable"
+      ],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 198,
+      "reply": "I couldn’t find Desserts in Hyderabad within your ₹150 limit for 1 portion. Would you like to try another dish?"
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 348,
+      "reply": "1 × Idli Sambar (Regular) from Tadka Junction 29. Total ₹286 · 22 min to Pune. Shall I place this order?"
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 5,
+      "first_reply_ms": 287,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36. Total ₹456 · 49 min to Chennai. Shall I place this order?"
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 4,
+      "first_reply_ms": 296,
+      "reply": "1 × Medu Vada from Sweet Corner 85. Total ₹341 · 21 min to Bengaluru. Shall I place this order?"
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 279,
+      "reply": "I couldn’t find Chinese within your filters in Mumbai. Would you like one of these alternatives?"
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 1,
+      "first_reply_ms": 93,
+      "reply": "Which dish would you like to change?"
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "failures": [],
+      "violations": [],
+      "tool_calls": 3,
+      "first_reply_ms": 207,
+      "reply": "I couldn’t find egg fried rice within your filters in Hyderabad. Would you like one of these alternatives?"
+    }
+  ]
+}
