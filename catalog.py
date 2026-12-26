@@ -107,6 +107,39 @@ def eligible(d, p):
     return diet_ok(d, p.diet) and not set(p.allergens).intersection(d["allergens"])
 
 
+class OrderLimits(BaseModel):
+    """Explicit restrictions for the shared cart, separate from permanent preferences."""
+
+    diet: DIET | None = None
+    exclude_allergens: list[str] = Field(default_factory=list)
+    max_price: int | None = Field(None, ge=0)
+    max_eta: int | None = Field(None, ge=1)
+
+    @field_validator("exclude_allergens")
+    @classmethod
+    def known(cls, values):
+        return allergens(values)
+
+    def intersect(self, other):
+        diets = [
+            d
+            for d in ("jain", "veg", "eggetarian", "nonveg")
+            if d in (self.diet, other.diet)
+        ]
+
+        def lower(a, b):
+            return min((v for v in (a, b) if v is not None), default=None)
+
+        return OrderLimits(
+            diet=next(iter(diets), None),
+            exclude_allergens=sorted(
+                set(self.exclude_allergens + other.exclude_allergens)
+            ),
+            max_price=lower(self.max_price, other.max_price),
+            max_eta=lower(self.max_eta, other.max_eta),
+        )
+
+
 def travel(r, p):
     lat, lng = CENTRES[p.city] if p.lat is None else (p.lat, p.lng)
     phi, psi = math.radians(lat), math.radians(r["lat"])
@@ -160,7 +193,7 @@ def menu(
     query="",
     max_price=None,
     max_eta=None,
-    min_spice=1,
+    min_spice=0,
     max_spice=5,
     diet=None,
     exclude=(),

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from catalog import ROOT, Profile
+from catalog import ROOT, OrderLimits, Profile
 
 load_dotenv(ROOT / ".env")
 DB = Path(os.environ.get("TWIGGY_DB", ROOT / "var" / "twiggy.sqlite3"))
@@ -26,13 +26,34 @@ CREATE TABLE IF NOT EXISTS orders (
  id TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
  receipt TEXT NOT NULL, created REAL NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS orders_user ON orders(user_id, created DESC);
+CREATE TABLE IF NOT EXISTS chat_views (
+ user_id INTEGER NOT NULL REFERENCES users(id), view_id TEXT NOT NULL, dialogue TEXT NOT NULL,
+ PRIMARY KEY(user_id, view_id));
+CREATE TABLE IF NOT EXISTS cart_limits (
+ user_id INTEGER PRIMARY KEY REFERENCES users(id), rules TEXT NOT NULL);
 """
 
 
 def init():
     DB.parent.mkdir(parents=True, exist_ok=True)
     with transaction() as db:
-        db.executescript(SCHEMA)
+        old_checkout = not db.execute(
+            "SELECT 1 FROM sqlite_master WHERE name='cart_limits'"
+        ).fetchone()
+        for statement in SCHEMA.split(";"):
+            if statement.strip():
+                db.execute(statement)
+        # Upgrade carts written by the earlier, account-wide dialogue controller.
+        if old_checkout:
+            for row in db.execute("SELECT id,dialogue FROM users WHERE cart!='{}'"):
+                rules = OrderLimits.model_validate(
+                    json.loads(row["dialogue"]).get("constraints", {})
+                )
+                if rules != OrderLimits():
+                    db.execute(
+                        "INSERT INTO cart_limits VALUES(?,?)",
+                        (row["id"], rules.model_dump_json()),
+                    )
 
 
 @contextmanager
@@ -137,6 +158,57 @@ def read_user(uid):
         return dict(user(db, uid))
 
 
-def save_dialogue(uid, state):
+def read_dialogue(uid, view_id):
     with transaction() as db:
-        db.execute("UPDATE users SET dialogue=? WHERE id=?", (json.dumps(state), uid))
+        if view_id is None:
+            return json.loads(user(db, uid)["dialogue"])
+        row = db.execute(
+            "SELECT dialogue FROM chat_views WHERE user_id=? AND view_id=?",
+            (uid, view_id),
+        ).fetchone()
+        return json.loads(row[0]) if row else {}
+
+
+def save_dialogue(uid, state, view_id=None):
+    with transaction() as db:
+        if view_id is None:
+            db.execute(
+                "UPDATE users SET dialogue=? WHERE id=?", (json.dumps(state), uid)
+            )
+        else:
+            db.execute(
+                "INSERT INTO chat_views VALUES(?,?,?) ON CONFLICT(user_id,view_id) DO UPDATE SET dialogue=excluded.dialogue",
+                (uid, view_id, json.dumps(state)),
+            )
+
+
+def withdraw_preview(uid, cid):
+    with transaction() as db:
+        db.execute(
+            "UPDATE users SET confirmation=NULL WHERE id=? AND json_extract(confirmation,'$.id')=?",
+            (uid, cid),
+        )
+
+
+def cart_limits(db, uid):
+    row = db.execute("SELECT rules FROM cart_limits WHERE user_id=?", (uid,)).fetchone()
+    return OrderLimits.model_validate_json(row[0]) if row else OrderLimits()
+
+
+def tighten_limits(uid, requested):
+    with transaction() as db:
+        previous = cart_limits(db, uid)
+        merged = previous.intersect(requested)
+        if merged != previous:
+            db.execute(
+                "INSERT INTO cart_limits VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET rules=excluded.rules",
+                (uid, merged.model_dump_json()),
+            )
+            db.execute("UPDATE users SET confirmation=NULL WHERE id=?", (uid,))
+        return merged
+
+
+def clear_cart_context(db, uid):
+    db.execute("DELETE FROM cart_limits WHERE user_id=?", (uid,))
+    db.execute("DELETE FROM chat_views WHERE user_id=?", (uid,))
+    db.execute("UPDATE users SET dialogue='{}',confirmation=NULL WHERE id=?", (uid,))

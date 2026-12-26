@@ -34,3 +34,9 @@ python -m unittest discover -s tests -v
 ```
 
 The tests use a fresh temporary database for each case.
+
+## Carts and checkout
+
+The commerce layer now supports a user-owned cart, priced previews, confirmation expiry, order tracking and cancellation. A cart change invalidates its preview. Above ₹2,000 the first confirmation returns a second challenge. The tests exercise these operations directly against temporary SQLite databases.
+
+Run the milestone suite with `python -m unittest discover -s tests -v`.
